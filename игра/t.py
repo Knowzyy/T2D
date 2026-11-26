@@ -40,5 +40,17 @@ while running:
     if enemy.top > 500 or enemy.colliderect(player):
         score = 0
         enemy.topleft = (random.randint(0, 550), -50)
+        screen.fill((30, 40, 35))
+    for tank, color in [(player, (60, 200, 90)), (enemy, (220, 70, 60))]:
+        pygame.draw.rect(screen, (80, 80, 80), tank)
+        pygame.draw.rect(screen, color, tank.inflate(-12, -4))
+        pygame.draw.circle(screen, color, tank.center, 12)
+        if tank == player:
+            direction = -1
+        else:
+            direction = 1
+        pygame.draw.line(screen, color, tank.center,
+                         (tank.centerx, tank.centery + direction * 35), 6)
 
 pygame.quit()
+
