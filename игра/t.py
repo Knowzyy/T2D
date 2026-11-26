@@ -53,5 +53,12 @@ while running:
         pygame.draw.line(screen, color, tank.center,
                          (tank.centerx, tank.centery + direction * 35), 6)
 
+    for bullet in bullets:
+        pygame.draw.rect(screen, (255, 220, 70), bullet)
+    screen.blit(font.render("Счёт: " + str(score), True, "white"), (10, 10))
+    screen.blit(font.render("← → — движение, пробел — выстрел", True, "white"), (10, 465))
+    pygame.display.flip()
+    clock.tick(60)
+
 pygame.quit()
 
